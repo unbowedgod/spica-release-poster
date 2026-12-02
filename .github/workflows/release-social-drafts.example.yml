@@ -1,0 +1,16 @@
+name: Draft social posts on release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  spica-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create validated social drafts in Spica Post
+        uses: unbowedgod/spica-release-poster@main
+        with:
+          spica_api_key: ${{ secrets.SPICA_API_KEY }}
+          # Draft-only by default: open the draft link in the step summary to review & publish.
+          publish: 'false'

@@ -1,0 +1,41 @@
+name: 'Spica Post Release Drafts'
+description: 'Turn GitHub Releases into validated, brand-isolated social media drafts via @spicapost/sdk (draft-only by default).'
+inputs:
+  spica_api_key:
+    description: 'Brand-scoped Spica Post Bearer API key (sp_live_...)'
+    required: true
+  account_ids:
+    description: 'Optional comma-separated Spica Post account IDs (defaults to all connected accounts in the brand)'
+    required: false
+    default: ''
+  publish:
+    description: 'Set to "true" to publish immediately instead of saving a draft for human approval'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Install @spicapost/sdk
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --omit=dev
+    - name: Create validated Spica Post release draft
+      shell: bash
+      env:
+        SPICA_API_KEY: ${{ inputs.spica_api_key }}
+        SPICA_ACCOUNT_IDS: ${{ inputs.account_ids }}
+        RELEASE_REPO: ${{ github.repository }}
+        RELEASE_TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        RELEASE_TITLE: ${{ github.event.release.name }}
+        RELEASE_NOTES: ${{ github.event.release.body }}
+        RELEASE_URL: ${{ github.event.release.html_url }}
+      run: |
+        if [ "${{ inputs.publish }}" = "true" ]; then
+          node "${{ github.action_path }}/src/index.mjs" --publish
+        else
+          node "${{ github.action_path }}/src/index.mjs"
+        fi

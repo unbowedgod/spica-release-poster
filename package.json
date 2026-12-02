@@ -1,0 +1,36 @@
+{
+  "name": "spica-release-poster",
+  "version": "1.0.0",
+  "description": "GitHub Action and CLI starter that turns GitHub Releases into validated, human-reviewed social drafts using @spicapost/sdk and Spica Post.",
+  "type": "module",
+  "bin": {
+    "spica-release-poster": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@spicapost/sdk": "^1.0.0"
+  },
+  "keywords": [
+    "spica-post",
+    "mcp",
+    "github-actions",
+    "social-media-api",
+    "release-notes",
+    "bluesky",
+    "linkedin",
+    "mastodon",
+    "x-api"
+  ],
+  "license": "MIT",
+  "homepage": "https://spicapost.com/developers/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unbowedgod/spica-release-poster.git"
+  }
+}
